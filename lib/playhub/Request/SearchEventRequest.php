@@ -24,23 +24,14 @@ class SearchEventRequest implements SearchRequestInterface
 
     public function getUrlParameters(): string
     {
-        $urlParameters = '';
-        if ($this->name !== null) {
-            $urlParameters .= '&name=' . $this->name;
-        }
-        if ($this->startDateAfter !== null) {
-            $urlParameters .= '&start_date_after=' . $this->startDateAfter->format('Y-m-d\TH:i:s.000\Z');
-        }
-        if ($this->latitude !== null) {
-            $urlParameters .= '&latitude=' . $this->latitude;
-        }
-        if ($this->longitude !== null) {
-            $urlParameters .= '&longitude=' . $this->longitude;
-        }
-        if ($this->numMiles !== null) {
-            $urlParameters .= '&num_miles=' . $this->numMiles;
-        }
+        $query = http_build_query([
+            'name' => $this->name,
+            'start_date_after' => $this->startDateAfter?->format('Y-m-d\TH:i:s.000\Z'),
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
+            'num_miles' => $this->numMiles,
+        ], '', '&', PHP_QUERY_RFC3986);
 
-        return $urlParameters;
+        return $query === '' ? '' : '&' . $query;
     }
 }

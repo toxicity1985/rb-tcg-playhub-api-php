@@ -29,7 +29,7 @@ class SearchEventRequest extends atoum
             )
             ->then
                 ->string($this->testedInstance->getUrlParameters())
-                    ->isEqualTo('&name=Lorcana&start_date_after=2026-01-15T10:30:00.000Z&latitude=50.85&longitude=4.35&num_miles=25')
+                    ->isEqualTo('&name=Lorcana&start_date_after=2026-01-15T10%3A30%3A00.000Z&latitude=50.85&longitude=4.35&num_miles=25')
         ;
     }
 
@@ -42,6 +42,18 @@ class SearchEventRequest extends atoum
             )
             ->then
                 ->string($this->testedInstance->getUrlParameters())->isEqualTo('&num_miles=50')
+        ;
+    }
+
+    public function testGetUrlParametersEncodesValues()
+    {
+        $this
+            ->given(
+                $this->newTestedInstance,
+                $this->testedInstance->name = 'Lorcana & Co #1'
+            )
+            ->then
+                ->string($this->testedInstance->getUrlParameters())->isEqualTo('&name=Lorcana%20%26%20Co%20%231')
         ;
     }
 }
