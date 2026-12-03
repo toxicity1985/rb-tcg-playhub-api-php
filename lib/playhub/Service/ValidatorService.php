@@ -10,7 +10,10 @@ class ValidatorService
     static function validateSearchRequest(SearchRequestInterface $searchCardRequest): array
     {
         $errors = [];
-        $violations = (Validation::createValidator())->validate($searchCardRequest);
+        $violations = Validation::createValidatorBuilder()
+            ->enableAttributeMapping()
+            ->getValidator()
+            ->validate($searchCardRequest);
         if (0 !== count($violations)) {
             foreach ($violations as $violation) {
                 $errors[] = $violation->getMessage();

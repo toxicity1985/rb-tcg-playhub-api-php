@@ -8,6 +8,11 @@
             "Playhub\\": "lib/playhub"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Playhub\\tests\\units\\": "tests/units/playhub"
+        }
+    },
     "authors": [
         {
             "name": "John Quairia",
@@ -21,5 +26,11 @@
         "ext-iconv": "*",
         "symfony/http-client": "^7.3 || ^8.0",
         "symfony/validator": "^7.3 || ^8.0"
+    },
+    "scripts": {
+        "test": "atoum -d tests/units"
+    },
+    "require-dev": {
+        "atoum-next/atoum": "^5.0"
     }
 }
